@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <!-- Главная страница -->
+    <url>
+        <loc>https://natashaanata.github.io/baronessade/index.html</loc>
+        <title>News Board - Главные новости</title>
+        <description>Свежие новости, аналитика и обзоры событий на портале News Board. Будьте в курсе последних событий мира политики, экономики и технологий.</description>
+    </url>
+    
+    <!-- Страница Layouts -->
+    <url>
+        <loc>https://natashaanata.github.io/baronessade/layouts.html</loc>
+        <title>Макеты и шаблоны - News Board</title>
+        <description>Изучите доступные макеты и шаблоны для оформления новостных статей на портале News Board. Современный дизайн и удобная верстка для читателей.</description>
+    </url>
+    
+    <!-- Страница Contacts -->
+    <url>
+        <loc>https://natashaanata.github.io/baronessade/contacts.html</loc>
+        <title>Контакты редакции - News Board</title>
+        <description>Свяжитесь с редакцией News Board. Наши контакты для пресс-релизов, предложений о сотрудничестве и обратной связи с читателями.</description>
+    </url>
+</urlset>
