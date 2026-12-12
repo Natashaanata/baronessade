@@ -1,16 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <!-- Главная страница -->
     <url>
         <loc>https://natashaanata.github.io/baronessade/index.html</loc>
-        <title>News Board - Главные новости</title>
-        <description>Свежие новости, аналитика и обзоры событий на портале News Board. Будьте в курсе последних событий мира политики, экономики и технологий.</description>
+        <title>News Board</title>
+        <meta name="description" content="На этой странице пересекаются две яркие фигуры современной интернет-культуры: эксцентричный блогер Игорь Синяк и поп-исполнитель Егор Крид. Тут собраны картинки, мемы, кадры из видео и фанатские «сюжеты»"
     </url>
     
-    <!-- Страница Layouts -->
     <url>
         <loc>https://natashaanata.github.io/baronessade/layouts.html</loc>
-        <title>Макеты и шаблоны - News Board</title>
+        <title>Макеты и шаблоны</title>
         <description>Изучите доступные макеты и шаблоны для оформления новостных статей на портале News Board. Современный дизайн и удобная верстка для читателей.</description>
     </url>
     
