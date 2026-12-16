@@ -8,7 +8,6 @@
     <meta name="description" content="Ошибка 404. Страница не найдена на портале News Board. Возможно, она была удалена или вы ошиблись в адресе. Вернитесь на главную страницу, чтобы читать свежие новости!">
     
     <style>
-        /* Стили для прикольного дизайна 404 */
         body {
             margin: 0;
             font-family: 'Arial', sans-serif;
@@ -17,13 +16,14 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            overflow: hidden; /* Чтобы кнопка не вызывала скролл при убегании */
         }
 
-        /* Сделаем шапку полупрозрачной, чтобы вписалась в темный фон */
         .site-header {
             background: rgba(15, 15, 26, 0.8);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid rgba(255,255,255,0.1);
+            z-index: 10;
         }
 
         .error-wrapper {
@@ -38,7 +38,6 @@
             overflow: hidden;
         }
 
-        /* Большой неоновый 404 */
         .glitch-404 {
             font-size: 160px;
             font-weight: 900;
@@ -84,7 +83,15 @@
             line-height: 1.6;
         }
 
-        /* Кнопка возврата */
+        /* Контейнер для кнопки, чтобы она могла двигаться */
+        .btn-wrapper {
+            position: relative;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
         .btn-glow {
             display: inline-block;
             padding: 16px 40px;
@@ -95,18 +102,19 @@
             text-decoration: none;
             border-radius: 50px;
             box-shadow: 0 0 15px #00d2ff, 0 0 30px #0077ff;
-            transition: all 0.3s ease;
+            transition: transform 0.2s ease-out, box-shadow 0.3s ease;
             text-transform: uppercase;
             letter-spacing: 1px;
+            position: relative;
+            cursor: pointer;
         }
 
         .btn-glow:hover {
-            transform: translateY(-3px) scale(1.05);
             box-shadow: 0 0 25px #00d2ff, 0 0 50px #0077ff, 0 0 80px #00d2ff;
             color: #ffffff;
         }
 
-        /* Декоративные летающие частицы */
+        /* Летающие частицы */
         .particle {
             position: absolute;
             background: #00d2ff;
@@ -114,9 +122,27 @@
             opacity: 0.6;
             animation: float 10s infinite linear;
         }
-        .p1 { width: 8px; height: 8px; top: 20%; left: 10%; animation-duration: 8s; }
+        .p1 { width: 8px; height: 8px; top: 20%; left:
+
+
+ath.max(-maxMove, Math.min(maxMove, moveY));
+
+                btn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            } else {
+                // Если курсор далеко — кнопка плавно возвращается
+                btn.style.transform = 'translate(0, 0)';
+            }
+        });
+
+        // На мобильных устройствах (без мыши) кнопка просто работает по клику
+    </script>
+</body>
+</html> 1
+
+
+0%; animation-duration: 8s; }
         .p2 { width: 12px; height: 12px; top: 70%; left: 80%; animation-duration: 12s; }
-        .p3 { width: 6px; height: 6px; top: 40%; left: 90%; animation-duration6s; }
+        .p3 { width: 6px; height: 6px; top: 40%; left: 90%; animation-duration: 6s; }
         .p4 { width: 10px; height: 10px; top: 80%; left: 20%; animation-duration: 15s; }
 
         @keyframes float {
@@ -125,7 +151,6 @@
             100% { transform: translateY(-100px) translateX(30px); opacity: 0; }
         }
 
-        /* Медиа-запрос для телефонов */
         max-width: 600px {
             .glitch-404 { font-size: 100px; letter-spacing: 5px; }
             .error-subtitle { font-size: 20px; }
@@ -134,7 +159,6 @@
 </head>
 <body>
 
-    <!-- Ваша шапка с сайта (оставим для общего стиля) -->
     <header class="site-header">
         <nav class="main-nav">
             <ul class="nav-list">
@@ -150,15 +174,12 @@
         </div>
         <div class="social-actions">
             <a href="#"><i class="icon-fb"></i></a>
-            <!-- Иконки SVG (оставляем ваши) -->
             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#ffffff"><path d="..."/></svg>
             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#ffffff"><path d="..."/></svg>
         </div>
     </header>
 
-    <!-- Основной блок с ошибкой -->
     <main class="error-wrapper">
-        <!-- Декоративные круги -->
         <div class="particle p1"></div>
         <div class="particle p2"></div>
         <div class="particle p3"></div>
@@ -167,11 +188,46 @@
         <h1 class="glitch-404">67</h1>
         <h2 class="error-subtitle">ХАХАХАХХААХ БААААН</h2>
         <p class="error-text">
-            СтраницЫ,  не существует. 
             Не переживай - ВСЕ ТВОИ ДАННЫЕ УЖЕ У НАС!
         </p>
-        <a href="index.html" class="btn-glow">Вернуться на главную</a>
+        
+        <!-- Обертка для кнопки -->
+        <div class="btn-wrapper">
+            <a href="index.html" class="btn-glow" id="runaway-btn">ОТМЕНА</a>
+        </div>
     </main>
 
-</body>
-</html>:
+    <script>
+        const btn = document.getElementById('runaway-btn');
+        const wrapper = btn.parentElement;
+
+        // Функция, которая заставляет кнопку убегать
+        document.addEventListener('mousemove', function(e) {
+            // Получаем координаты мыши и центра кнопки
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            const btnRect = btn.getBoundingClientRect();
+            const btnCenterX = btnRect.left + btnRect.width / 2;
+            const btnCenterY = btnRect.top + btnRect.height / 2;
+
+            // Считаем расстояние от курсора до кнопки
+            const distX = mouseX - btnCenterX;
+            const distY = mouseY - btnCenterY;
+            const distance = Math.sqrt(distX * distX + distY * distY);
+
+            // Если курсор подошел ближе чем на 120 пикселей — кнопка убегает
+            const triggerDistance = 120;
+            const maxMove = 150; // Максимальное смещение кнопки от центра
+
+            if (distance < triggerDistance) {
+                // Направление от курсора (противоположное)
+                const angle = Math.atan2(distY, distX);
+                // Сила убегания (чем ближе курсор, тем сильнее)
+                const force = (triggerDistance - distance) / triggerDistance;
+                // Вычисляем новое смещение
+                let moveX = -Math.cos(angle) * force * 100;
+                let moveY = -Math.sin(angle) * force * 100;
+
+                // Ограничиваем, чтобы кнопка не улетела за пределы контейнера
+                moveX = Math.max(-maxMove, Math.min(maxMove, moveX));
+                moveY = M
