@@ -230,4 +230,22 @@ ath.max(-maxMove, Math.min(maxMove, moveY));
 
                 // Ограничиваем, чтобы кнопка не улетела за пределы контейнера
                 moveX = Math.max(-maxMove, Math.min(maxMove, moveX));
-                moveY = M
+                moveY = Math.max(-maxMove, Math.min(maxMove, moveY));
+
+                btn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            } else {
+                // Если курсор далеко — кнопка плавно возвращается
+                btn.style.transform = 'translate(0, 0)';
+            }
+        });
+
+        // На мобильных устройствах (без мыши) кнопка просто работает по клику
+    </script>
+</body>
+</html>
+
+
+
+
+
+
