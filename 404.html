@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>404 — Упс! Страница потерялась | News Board</title>
+    <title>67 — Упс! Страница потерялась | News Board</title>
     <link rel="stylesheet" href="4.css">
-    <meta name="description" content="Ошибка 404. Страница не найдена на портале News Board. Возможно, она была удалена или вы ошиблись в адресе. Вернитесь на главную страницу, чтобы читать свежие новости!">
+    <meta name="description" content="Ошибка 67. Страница не найдена на портале News Board. Возможно, она была удалена или вы ошиблись в адресе. Вернитесь на главную страницу, чтобы читать свежие новости!">
     
     <style>
         body {
@@ -16,7 +16,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
-            overflow: hidden; /* Чтобы кнопка не вызывала скролл при убегании */
+            overflow: hidden;
         }
 
         .site-header {
@@ -44,19 +44,15 @@
             line-height: 1;
             margin: 0;
             color: #00d2ff;
-            text-shadow: 
-                0 0 10px #00d2ff,
-                0 0 20px #00d2ff,
-                0 0 40px #00d2ff,
-                0 0 80px #0077ff;
+            text-shadow: 0 0 10px #00d2ff, 0 0 20px #00d2ff, 0 0 40px #00d2ff, 0 0 80px #0077ff;
             animation: pulse 2s infinite alternate, glitch 3s infinite;
             position: relative;
             letter-spacing: 10px;
         }
 
         @keyframes pulse {
-            0% { transform: scale(1); text-shadow: 0 0 10px #00d2ff, 0 0 20px #00d2ff, 0 0 40px #00d2ff; }
-            100% { transform: scale(1.03); text-shadow: 0 0 20px #00d2ff, 0 0 40px #00d2ff, 0 0 80px #0077ff, 0 0 120px #00d2ff; }
+            0% { transform: scale(1); }
+            100% { transform: scale(1.03); }
         }
 
         @keyframes glitch {
@@ -83,16 +79,8 @@
             line-height: 1.6;
         }
 
-        /* Контейнер для кнопки, чтобы она могла двигаться */
-        .btn-wrapper {
-            position: relative;
-            height: 60px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
         .btn-glow {
+            position: fixed;
             display: inline-block;
             padding: 16px 40px;
             font-size: 18px;
@@ -102,11 +90,15 @@
             text-decoration: none;
             border-radius: 50px;
             box-shadow: 0 0 15px #00d2ff, 0 0 30px #0077ff;
-            transition: transform 0.2s ease-out, box-shadow 0.3s ease;
             text-transform: uppercase;
             letter-spacing: 1px;
-            position: relative;
             cursor: pointer;
+            z-index: 1000;
+            transition: left 0.15s ease-out, top 0.15s ease-out, box-shadow 0.3s ease;
+            user-select: none;
+            left: 50%;
+            top: 75%;
+            transform: translate(-50%, -50%);
         }
 
         .btn-glow:hover {
@@ -114,7 +106,6 @@
             color: #ffffff;
         }
 
-        /* Летающие частицы */
         .particle {
             position: absolute;
             background: #00d2ff;
@@ -122,31 +113,13 @@
             opacity: 0.6;
             animation: float 10s infinite linear;
         }
-        .p1 { width: 8px; height: 8px; top: 20%; left:
-
-
-ath.max(-maxMove, Math.min(maxMove, moveY));
-
-                btn.style.transform = `translate(${moveX}px, ${moveY}px)`;
-            } else {
-                // Если курсор далеко — кнопка плавно возвращается
-                btn.style.transform = 'translate(0, 0)';
-            }
-        });
-
-        // На мобильных устройствах (без мыши) кнопка просто работает по клику
-    </script>
-</body>
-</html> 1
-
-
-0%; animation-duration: 8s; }
+        .p1 { width: 8px; height: 8px; top: 20%; left: 10%; animation-duration: 8s; }
         .p2 { width: 12px; height: 12px; top: 70%; left: 80%; animation-duration: 12s; }
         .p3 { width: 6px; height: 6px; top: 40%; left: 90%; animation-duration: 6s; }
         .p4 { width: 10px; height: 10px; top: 80%; left: 20%; animation-duration: 15s; }
 
         @keyframes float {
-            0% { transform: translateY(0) translateX(0); opacity: 0.2; }
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
             50% { opacity: 0.8; }
             100% { transform: translateY(-100px) translateX(30px); opacity: 0; }
         }
@@ -190,79 +163,54 @@ ath.max(-maxMove, Math.min(maxMove, moveY));
         <p class="error-text">
             Не переживай - ВСЕ ТВОИ ДАННЫЕ УЖЕ У НАС!
         </p>
-        
-        <!-- Обертка для кнопки -->
-        <div class="btn-wrapper">
-            <a href="index.html" class="btn-glow" id="runaway-btn">ОТМЕНА</a>
-        </div>
+
+        <a href="index.html" class="btn-glow" id="runaway-btn">ОТМЕНА</a>
     </main>
-<script>
-    const btn = document.getElementById('runaway-btn');
-    const safeDistance = 150; // расстояние, с которого кнопка начинает убегать (в пикселях)
 
-    function moveButton() {
-        const maxX = window.innerWidth - btn.offsetWidth;
-        const maxY = window.innerHeight - btn.offsetHeight;
-        
-        // Генерируем новую позицию подальше от курсора
-        let newX, newY, distance;
-        let attempts = 0;
-        
-        do {
-            // Случайная позиция в пределах экрана
-            newX = Math.random() * maxX;
-            newY = Math.random() * maxY;
-            
-            // Проверяем расстояние от новой позиции до текущей позиции мыши
-            // (чтобы кнопка не телепортировалась прямо под курсор)
-            const dx = newX + btn.offsetWidth / 2 - lastMouseX;
-            const dy = newY + btn.offsetHeight / 2 - lastMouseY;
-            distance = Math.sqrt(dx * dx + dy * dy);
-            
-            attempts++;
-        } while (distance < safeDistance && attempts < 10);
-        
-        btn.style.left = newX + 'px';
-        btn.style.top = newY + 'px';
-    }
+    <script>
+        const btn = document.getElementById('runaway-btn');
+        const safeDistance = 150;
+        let lastMouseX = 0;
+        let lastMouseY = 0;
 
-    let lastMouseX = 0;
-    let lastMouseY = 0;
-
-    // Отслеживаем движение мыши
-    document.addEventListener('mousemove', function(e) {
-        lastMouseX = e.clientX;
-        lastMouseY = e.clientY;
-
-        const rect = btn.getBoundingClientRect();
-        const btnCenterX = rect.left + rect.width / 2;
-        const btnCenterY = rect.top + rect.height / 2;
-
-        const dx = e.clientX - btnCenterX;
-        const dy = e.clientY - btnCenterY;
-        const distance = Math.sqrt(dx * dx + dy * dy);
-
-        // Если курсор подошёл ближе safeDistance — кнопка убегает
-        if (distance < safeDistance) {
-            moveButton();
+        function showButton() {
+            const maxX = window.innerWidth - btn.offsetWidth;
+            const maxY = window.innerHeight - btn.offsetHeight;
+            btn.style.position = 'fixed';
+            btn.style.left = (maxX / 2) + 'px';
+            btn.style.top = (maxY * 0.75) + 'px';
+            btn.style.transform = 'none';
+            btn.style.display = 'inline-block';
         }
-    });
 
-    // Устанавливаем начальную позицию кнопки после загрузки страницы
-    window.addEventListener('load', function() {
-        const maxX = window.innerWidth - btn.offsetWidth;
-        const maxY = window.innerHeight - btn.offsetHeight;
-        // Ставим в нижнюю часть экрана по центру
-        btn.style.left = (maxX / 2) + 'px';
-        btn.style.top = (maxY * 0.8) + 'px';
-        btn.style.transform = 'none'; // на всякий случай убираем transform, если он остался
-    });
-</script>
+        function moveButton() {
+            const maxX = window.innerWidth - btn.offsetWidth;
+            const maxY = window.innerHeight - btn.offsetHeight;
+            let newX, newY, distance, attempts = 0;
+            do {
+                newX = Math.random() * maxX;
+                newY = Math.random() * maxY;
+                const dx = newX + btn.offsetWidth / 2 - lastMouseX;
+                const dy = newY + btn.offsetHeight / 2 - lastMouseY;
+                distance = Math.sqrt(dx * dx + dy * dy);
+                attempts++;
+            } while (distance < safeDistance && attempts < 10);
+            btn.style.left = newX + 'px';
+            btn.style.top = newY + 'px';
+        }
+
+        document.addEventListener('mousemove', function(e) {
+            lastMouseX = e.clientX;
+            lastMouseY = e.clientY;
+            const rect = btn.getBoundingClientRect();
+            const dx = e.clientX - (rect.left + rect.width / 2);
+            const dy = e.clientY - (rect.top + rect.height / 2);
+            if (Math.sqrt(dx * dx + dy * dy) < safeDistance) {
+                moveButton();
+            }
+        });
+
+        window.addEventListener('load', showButton);
+    </script>
 </body>
 </html>
-
-
-
-
-
-
