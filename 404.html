@@ -1,4 +1,122 @@
-6s; }
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Упс! Страница потерялась | News Board</title>
+    <link rel="stylesheet" href="4.css">
+    <meta name="description" content="Ошибка 404. Страница не найдена на портале News Board. Возможно, она была удалена или вы ошиблись в адресе. Вернитесь на главную страницу, чтобы читать свежие новости!">
+    
+    <style>
+        /* Стили для прикольного дизайна 404 */
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #0f0f1a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Сделаем шапку полупрозрачной, чтобы вписалась в темный фон */
+        .site-header {
+            background: rgba(15, 15, 26, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .error-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Большой неоновый 404 */
+        .glitch-404 {
+            font-size: 160px;
+            font-weight: 900;
+            line-height: 1;
+            margin: 0;
+            color: #00d2ff;
+            text-shadow: 
+                0 0 10px #00d2ff,
+                0 0 20px #00d2ff,
+                0 0 40px #00d2ff,
+                0 0 80px #0077ff;
+            animation: pulse 2s infinite alternate, glitch 3s infinite;
+            position: relative;
+            letter-spacing: 10px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 10px #00d2ff, 0 0 20px #00d2ff, 0 0 40px #00d2ff; }
+            100% { transform: scale(1.03); text-shadow: 0 0 20px #00d2ff, 0 0 40px #00d2ff, 0 0 80px #0077ff, 0 0 120px #00d2ff; }
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-5px, 2px); }
+            94% { transform: translate(5px, -2px); }
+            96% { transform: translate(-3px, -1px); }
+            98% { transform: translate(3px, 1px); }
+        }
+
+        .error-subtitle {
+            font-size: 24px;
+            margin: 20px 0 10px;
+            color: #ffffff;
+            font-weight: 600;
+            text-shadow: 0 0 5px rgba(0, 210, 255, 0.5);
+        }
+
+        .error-text {
+            font-size: 16px;
+            color: #a0a0b0;
+            max-width: 500px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        /* Кнопка возврата */
+        .btn-glow {
+            display: inline-block;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #0f0f1a;
+            background: linear-gradient(90deg, #00d2ff, #0077ff);
+            text-decoration: none;
+            border-radius: 50px;
+            box-shadow: 0 0 15px #00d2ff, 0 0 30px #0077ff;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 25px #00d2ff, 0 0 50px #0077ff, 0 0 80px #00d2ff;
+            color: #ffffff;
+        }
+
+        /* Декоративные летающие частицы */
+        .particle {
+            position: absolute;
+            background: #00d2ff;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: float 10s infinite linear;
+        }
+        .p1 { width: 8px; height: 8px; top: 20%; left: 10%; animation-duration: 8s; }
+        .p2 { width: 12px; height: 12px; top: 70%; left: 80%; animation-duration: 12s; }
+        .p3 { width: 6px; height: 6px; top: 40%; left: 90%; animation-duration6s; }
         .p4 { width: 10px; height: 10px; top: 80%; left: 20%; animation-duration: 15s; }
 
         @keyframes float {
