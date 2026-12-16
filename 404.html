@@ -199,47 +199,53 @@ ath.max(-maxMove, Math.min(maxMove, moveY));
 
     <script>
         const btn = document.getElementById('runaway-btn');
-        const wrapper = btn.parentElement;
+        let moving = false;
 
-        // Функция, которая заставляет кнопку убегать
+        // Функция, которая запускает постоянное бегство
+        function startRunning() {
+            if (moving) return;
+            moving = true;
+
+            // Задаём случайную начальную позицию
+            moveButton();
+
+            // Каждые 600 мс кнопка телепортируется в новое случайное место
+            setInterval(moveButton, 600);
+        }
+
+        function moveButton() {
+            const maxX = window.innerWidth - btn.offsetWidth;
+            const maxY = window.innerHeight - btn.offsetHeight;
+            
+            const randomX = Math.max(0, Math.floor(Math.random() * maxX));
+            const randomY = Math.max(0, Math.floor(Math.random() * maxY));
+
+            // Используем left/top для перемещения по экрану
+            btn.style.left = randomX + 'px';
+            btn.style.top = randomY + 'px';
+            btn.style.transform = 'none';
+        }
+
+        // Если мышь подходит близко к кнопке, она телепортируется НЕМЕДЛЕННО
         document.addEventListener('mousemove', function(e) {
-            // Получаем координаты мыши и центра кнопки
-            const mouseX = e.clientX;
-            const mouseY = e.clientY;
-            const btnRect = btn.getBoundingClientRect();
-            const btnCenterX = btnRect.left + btnRect.width / 2;
-            const btnCenterY = btnRect.top + btnRect.height / 2;
+            const rect = btn.getBoundingClientRect();
+            const btnCenterX = rect.left + rect.width / 2;
+            const btnCenterY = rect.top + rect.height / 2;
 
-            // Считаем расстояние от курсора до кнопки
-            const distX = mouseX - btnCenterX;
-            const distY = mouseY - btnCenterY;
+            const distX = e.clientX - btnCenterX;
+            const distY = e.clientY - btnCenterY;
             const distance = Math.sqrt(distX * distX + distY * distY);
 
-            // Если курсор подошел ближе чем на 120 пикселей — кнопка убегает
-            const triggerDistance = 120;
-            const maxMove = 150; // Максимальное смещение кнопки от центра
-
-            if (distance < triggerDistance) {
-                // Направление от курсора (противоположное)
-                const angle = Math.atan2(distY, distX);
-                // Сила убегания (чем ближе курсор, тем сильнее)
-                const force = (triggerDistance - distance) / triggerDistance;
-                // Вычисляем новое смещение
-                let moveX = -Math.cos(angle) * force * 100;
-                let moveY = -Math.sin(angle) * force * 100;
-
-                // Ограничиваем, чтобы кнопка не улетела за пределы контейнера
-                moveX = Math.max(-maxMove, Math.min(maxMove, moveX));
-                moveY = Math.max(-maxMove, Math.min(maxMove, moveY));
-
-                btn.style.transform = `translate(${moveX}px, ${moveY}px)`;
-            } else {
-                // Если курсор далеко — кнопка плавно возвращается
-                btn.style.transform = 'translate(0, 0)';
+            if (distance < 100) {
+                moveButton();
             }
         });
 
-        // На мобильных устройствах (без мыши) кнопка просто работает по клику
+        // Запускаем бегство сразу после загрузки
+        window.addEventListener('load', startRunning);
+        
+        // Если окно меняет размер — пересчитываем позицию
+        window.addEventListener('resize', moveButton);
     </script>
 </body>
 </html>
