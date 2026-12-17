@@ -5,6 +5,44 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "News Board",
+  "url": "https://natashaanata.github.io/baronessade/",
+  "logo": "https://natashaanata.github.io/baronessade/1.jpg",
+  "image": "https://natashaanata.github.io/baronessade/2.jpg",
+  "telephone": "+7-999-123-45-67",
+  "email": "info@newsboard.ru",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ул. Пушкина, д. 10",
+    "addressLocality": "Вашингтон",
+    "addressRegion": "DC",
+    "postalCode": "20001",
+    "addressCountry": "US"
+  },
+  "location": {
+    "@type": "Place",
+    "name": "Главный офис News Board",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. Пушкина, д. 10",
+      "addressLocality": "Вашингтон",
+      "addressRegion": "DC",
+      "postalCode": "20001",
+      "addressCountry": "US"
+    }
+  },
+  "department": {
+    "@type": "Organization",
+    "name": "Редакция новостей",
+    "telephone": "+7-999-123-45-68",
+    "email": "news@newsboard.ru"
+  }
+}
+</script>
 <body>
     <!DOCTYPE html>
 <html lang="en">
@@ -28,8 +66,6 @@
       }
     }
     </script>
-
-    <!-- Микроформат LocalBusiness -->
     <meta itemprop="name" content="News Board" />
     <meta itemprop="address" content="Washington DC" />
     <meta itemprop="telephone" content="+1-202-555-01-23" />
@@ -83,5 +119,39 @@
         <h3 style="font-size: 22px; margin: 25px 0 15px;">Перспективы развития</h3>
         <p>В планах - запуск подкастов, расширение рубрик, связанных с кино и модой, а также создание авторских колонок приглашенных экспертов. Мы продолжаем улучшать дизайн и добавлять интерактивные элементы. News Board растет вместе с вами, превращая чтение новостей в увлекательный процесс. Присоединяйтесь к сообществу - здесь всегда есть о чем поговорить.</p>
     </section>
+    <!-- Микроформат LocalBusiness -->
+<div itemscope itemtype="https://schema.org/LocalBusiness">
+  <h2 itemprop="name">News Board — Редакция новостей</h2>
+  
+  <!-- Логотип/Изображение -->
+  <img itemprop="image" src="1.jpg" alt="Логотип News Board" style="max-width: 150px;">
+  
+  <!-- Адрес (страна, индекс, область, город, улица, дом) -->
+  <div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+    <span itemprop="addressCountry">США</span>,
+    <span itemprop="addressRegion">Округ Колумбия</span>,
+    <span itemprop="addressLocality">Вашингтон</span>,
+    <span itemprop="streetAddress">ул. Пушкина, д. 10</span>,
+    <span itemprop="postalCode">20001</span>
+  </div>
+
+  <!-- Телефон, Email, URL -->
+  <p>Телефон: <span itemprop="telephone">+7-999-123-45-67</span></p>
+  <p>Email: <span itemprop="email">info@newsboard.ru</span></p>
+  <p>Сайт: <a itemprop="url" href="https://natashaanata.github.io/baronessade/">newsboard.ru</a></p>
+  
+  <!-- Специализация компании -->
+  <p>Специализация: <span itemprop="knowsAbout">Новости, аналитика, обзоры событий</span></p>
+  
+  <!-- Расписание работы (дни и часы) -->
+  <div itemprop="openingHoursSpecification" itemscope itemtype="https://schema.org/OpeningHoursSpecification">
+    <meta itemprop="dayOfWeek" content="Monday" />
+    <meta itemprop="dayOfWeek" content="Tuesday" />
+    <meta itemprop="dayOfWeek" content="Wednesday" />
+    <meta itemprop="dayOfWeek" content="Thursday" />
+    <meta itemprop="dayOfWeek" content="Friday" />
+    <span itemprop="opens">09:00</span> — <span itemprop="closes">18:00</span> (Пн–Пт)
+  </div>
+</div>
 </body>
 </html>
