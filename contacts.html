@@ -1,57 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "News Board",
-  "url": "https://natashaanata.github.io/baronessade/",
-  "logo": "https://natashaanata.github.io/baronessade/1.jpg",
-  "image": "https://natashaanata.github.io/baronessade/2.jpg",
-  "telephone": "+7-999-123-45-67",
-  "email": "info@newsboard.ru",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "ул. Пушкина, д. 10",
-    "addressLocality": "Вашингтон",
-    "addressRegion": "DC",
-    "postalCode": "20001",
-    "addressCountry": "US"
-  },
-  "location": {
-    "@type": "Place",
-    "name": "Главный офис News Board",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "ул. Пушкина, д. 10",
-      "addressLocality": "Вашингтон",
-      "addressRegion": "DC",
-      "postalCode": "20001",
-      "addressCountry": "US"
-    }
-  },
-  "department": {
-    "@type": "Organization",
-    "name": "Редакция новостей",
-    "telephone": "+7-999-123-45-68",
-    "email": "news@newsboard.ru"
-  }
-}
-</script>
-<body>
-    <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Контакты редакции</title>
-        <description></description>
+    <title>Контакты редакции — News Board</title>
+    <meta name="description" content="Свяжитесь с редакцией News Board: контакты, обратная связь, сотрудничество и адрес офиса.">
     <link rel="stylesheet" href="4.css">
+
+    <!-- Schema.org Organization -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -59,13 +15,42 @@
       "name": "News Board",
       "url": "https://natashaanata.github.io/baronessade/contacts.html",
       "logo": "https://natashaanata.github.io/baronessade/1.jpg",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "contactType": "customer support",
-        "email": "info@newsboard.ru"
+      "image": "https://natashaanata.github.io/baronessade/2.jpg",
+      "telephone": "+7-999-123-45-67",
+      "email": "info@newsboard.ru",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "ул. Пушкина, д. 10",
+        "addressLocality": "Вашингтон",
+        "addressRegion": "DC",
+        "postalCode": "20001",
+        "addressCountry": "US"
       }
     }
     </script>
+
+    <!-- Хлебные крошки Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Главная",
+          "item": "https://natashaanata.github.io/baronessade/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Контакты",
+          "item": "https://natashaanata.github.io/baronessade/contacts.html"
+        }
+      ]
+    }
+    </script>
+
     <meta itemprop="name" content="News Board" />
     <meta itemprop="address" content="Washington DC" />
     <meta itemprop="telephone" content="+1-202-555-01-23" />
@@ -77,7 +62,7 @@
                 <li><a href="index.html">HOME</a></li>
                 <li><a href="layouts.html">LAYOUTS</a></li>
                 <li><a href="contacts.html">CONTACT<span class="dropdown-arrow">▼</span></a></li>
-                 <li><a href="gallery.html">GALLERY</a></li>
+                <li><a href="gallery.html">GALLERY</a></li>
             </ul>
             <div class="logo">CONTACT</div>
             <div class="user-actions">
@@ -94,6 +79,11 @@
         <div class="thick-line"></div>
     </header>
 
+    <!-- Визуальные хлебные крошки -->
+    <nav aria-label="breadcrumb" style="max-width: 900px; margin: 20px auto 0; padding: 0 20px; font-size: 14px; font-family: Georgia, serif;">
+        <a href="index.html">Главная</a> &gt; <span>Контакты</span>
+    </nav>
+
     <section class="weather-bar">
         <span>33° Sunny, Washington DC</span>
     </section>
@@ -102,56 +92,58 @@
         <div class="tab active">TODAY HIGHLIGHT</div>
         <div class="tab">HOT & TRENDING</div>
     </section>
+
     <section style="max-width: 900px; margin: 40px auto; padding: 0 20px; font-family: Georgia, serif; line-height: 1.6; color: #333;">
         <h2 style="font-family: serif; font-size: 28px; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px;">О проекте News Board</h2>
-        
-        <p>News Board - это независимое медиа о музыке, искусстве и людях, которые формируют сегодняшнюю повестку. Мы начали свой путь как небольшой блог для единомышленников, а сегодня выросли в полноценную платформу с широкой аудиторией. Наша миссия - рассказывать о талантливых исполнителях доступным языком, сохраняя уважение к героям публикаций и читателям.</p>
-        
+
+        <p>News Board — это независимое медиа о музыке, искусстве и людях, которые формируют сегодняшнюю повестку. Мы начали свой путь как небольшой блог для единомышленников, а сегодня выросли в полноценную платформу с широкой аудиторией. Наша миссия — рассказывать о талантливых исполнителях доступным языком, сохраняя уважение к героям публикаций и читателям.</p>
+
         <h3 style="font-size: 22px; margin: 25px 0 15px;">Наши ценности и подход</h3>
-        <p>Главный принцип редакции - достоверность и объективность. Мы не публикуем непроверенные слухи и избегаем скандальной желтизны. Вместо этого мы сосредотачиваемся на творчестве: разбираем тексты песен, анализируем аранжировки, обсуждаем визуальный стиль артистов. Нам важно показать многогранность современной культуры, будь то эстрада, инди-сцена или экспериментальные проекты.</p>
-        
+        <p>Главный принцип редакции — достоверность и объективность. Мы не публикуем непроверенные слухи и избегаем скандальной желтизны. Вместо этого мы сосредотачиваемся на творчестве: разбираем тексты песен, анализируем аранжировки, обсуждаем визуальный стиль артистов. Нам важно показать многогранность современной культуры, будь то эстрада, инди-сцена или экспериментальные проекты.</p>
+
         <h3 style="font-size: 22px; margin: 25px 0 15px;">Команда авторов</h3>
         <p>Над материалами работают журналисты, музыкальные обозреватели, фотографы и дизайнеры. Каждый член команды обладает опытом в своей сфере и искренне увлечен темой. Авторы посещают концерты, берут интервью у артистов и внимательно следят за трендами. Благодаря этому статьи получаются живыми, наполненными деталями и цитатами.</p>
-        
+
         <h3 style="font-size: 22px; margin: 25px 0 15px;">Обратная связь и сотрудничество</h3>
         <p>Раздел Contact открыт для артистов, продюсеров, PR-менеджеров и просто читателей. Вы можете прислать анонс релиза, предложить тему для материала или поделиться впечатлениями от прочитанного. Мы открыты к партнерству с организаторами фестивалей и площадками. Для нас важно слышать аудиторию, поэтому каждое письмо получает ответ.</p>
-        
-        <h3 style="font-size: 22px; margin: 25px 0 15px;">Перспективы развития</h3>
-        <p>В планах - запуск подкастов, расширение рубрик, связанных с кино и модой, а также создание авторских колонок приглашенных экспертов. Мы продолжаем улучшать дизайн и добавлять интерактивные элементы. News Board растет вместе с вами, превращая чтение новостей в увлекательный процесс. Присоединяйтесь к сообществу - здесь всегда есть о чем поговорить.</p>
-    </section>
-    <!-- Микроформат LocalBusiness -->
-<div itemscope itemtype="https://schema.org/LocalBusiness">
-  <h2 itemprop="name">News Board — Редакция новостей</h2>
-  
-  <!-- Логотип/Изображение -->
-  <img itemprop="image" src="1.jpg" alt="Логотип News Board" style="max-width: 150px;">
-  
-  <!-- Адрес (страна, индекс, область, город, улица, дом) -->
-  <div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
-    <span itemprop="addressCountry">США</span>,
-    <span itemprop="addressRegion">Округ Колумбия</span>,
-    <span itemprop="addressLocality">Вашингтон</span>,
-    <span itemprop="streetAddress">ул. Пушкина, д. 10</span>,
-    <span itemprop="postalCode">20001</span>
-  </div>
 
-  <!-- Телефон, Email, URL -->
-  <p>Телефон: <span itemprop="telephone">+7-999-123-45-67</span></p>
-  <p>Email: <span itemprop="email">info@newsboard.ru</span></p>
-  <p>Сайт: <a itemprop="url" href="https://natashaanata.github.io/baronessade/">newsboard.ru</a></p>
-  
-  <!-- Специализация компании -->
-  <p>Специализация: <span itemprop="knowsAbout">Новости, аналитика, обзоры событий</span></p>
-  
-  <!-- Расписание работы (дни и часы) -->
-  <div itemprop="openingHoursSpecification" itemscope itemtype="https://schema.org/OpeningHoursSpecification">
-    <meta itemprop="dayOfWeek" content="Monday" />
-    <meta itemprop="dayOfWeek" content="Tuesday" />
-    <meta itemprop="dayOfWeek" content="Wednesday" />
-    <meta itemprop="dayOfWeek" content="Thursday" />
-    <meta itemprop="dayOfWeek" content="Friday" />
-    <span itemprop="opens">09:00</span> — <span itemprop="closes">18:00</span> (Пн–Пт)
-  </div>
-</div>
+        <h3 style="font-size: 22px; margin: 25px 0 15px;">Перспективы развития</h3>
+        <p>В планах — запуск подкастов, расширение рубрик, связанных с кино и модой, а также создание авторских колонок приглашенных экспертов. Мы продолжаем улучшать дизайн и добавлять интерактивные элементы. News Board растет вместе с вами, превращая чтение новостей в увлекательный процесс. Присоединяйтесь к сообществу — здесь всегда есть о чем поговорить.</p>
+    </section>
+
+    <!-- Микроформат LocalBusiness -->
+    <div itemscope itemtype="https://schema.org/LocalBusiness" style="max-width: 900px; margin: 20px auto 40px; padding: 20px; border: 1px solid #ddd; font-family: Georgia, serif;">
+        <h2 itemprop="name">News Board — Редакция новостей</h2>
+        <img itemprop="image" src="1.jpg" alt="Логотип News Board" style="max-width: 150px;">
+        <div itemprop="address" itemscope itemtype="https://schema.org/PostalAddress">
+            <span itemprop="addressCountry">США</span>,
+            <span itemprop="addressRegion">Округ Колумбия</span>,
+            <span itemprop="addressLocality">Вашингтон</span>,
+            <span itemprop="streetAddress">ул. Пушкина, д. 10</span>,
+            <span itemprop="postalCode">20001</span>
+        </div>
+        <p>Телефон: <span itemprop="telephone">+7-999-123-45-67</span></p>
+        <p>Email: <span itemprop="email">info@newsboard.ru</span></p>
+        <p>Сайт: <a itemprop="url" href="https://natashaanata.github.io/baronessade/">newsboard.ru</a></p>
+        <p>Специализация: <span itemprop="knowsAbout">Новости, аналитика, обзоры событий</span></p>
+        <div itemprop="openingHoursSpecification" itemscope itemtype="https://schema.org/OpeningHoursSpecification">
+            <meta itemprop="dayOfWeek" content="Monday" />
+            <meta itemprop="dayOfWeek" content="Tuesday" />
+            <meta itemprop="dayOfWeek" content="Wednesday" />
+            <meta itemprop="dayOfWeek" content="Thursday" />
+            <meta itemprop="dayOfWeek" content="Friday" />
+            <span itemprop="opens">09:00</span> — <span itemprop="closes">18:00</span> (Пн–Пт)
+        </div>
+    </div>
+
+    <!-- Внутренние ссылки -->
+    <section style="max-width: 900px; margin: 20px auto 40px; padding: 0 20px; font-family: Georgia, serif;">
+        <h3 style="font-size: 22px; margin-bottom: 15px;">Полезные разделы</h3>
+        <ul style="line-height: 1.8;">
+            <li><a href="index.html">Главная страница News Board — свежие новости музыки</a></li>
+            <li><a href="layouts.html">Макеты и шаблоны для оформления статей</a></li>
+            <li><a href="gallery.html">Смотреть фотогалерею мероприятий</a></li>
+        </ul>
+    </section>
 </body>
 </html>
