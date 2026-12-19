@@ -132,6 +132,29 @@
             <li><a href="gallery.html">Фотогалерея звёздных мероприятий и концертов</a></li>
         </ul>
     </section>
+    <form id="feedback" onsubmit="return validateForm()" style="max-width:400px; margin:20px 0;">
+    <input type="text" id="name" placeholder="Ваше имя" style="width:100%; padding:8px; margin-bottom:10px;">
+    <input type="email" id="email" placeholder="Email" style="width:100%; padding:8px; margin-bottom:10px;">
+    <textarea id="msg" placeholder="Сообщение" rows="3" style="width:100%; padding:8px; margin-bottom:10px;"></textarea>
+    <button type="submit" style="padding:10px 20px; background:#333; color:#fff; border:none;">Отправить</button>
+    <p id="error" style="color:red; display:none;">Заполните все поля корректно!</p>
+</form>
+
+<script>
+function validateForm() {
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const msg = document.getElementById('msg').value.trim();
+    const error = document.getElementById('error');
+    if (!name || !email.includes('@') || !msg) {
+        error.style.display = 'block';
+        return false;
+    }
+    error.style.display = 'none';
+    alert('Спасибо! Ваше сообщение отправлено.');
+    return false; // для демо, реально не отправляем
+}
+</script>
     <!-- ПОДВАЛ -->
     <footer style="background-color: #333333; color: #ffffff; padding: 30px 20px; margin-top: 40px; font-family: Arial, sans-serif; font-size: 14px;">
         <div style="max-width: 900px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px;">
